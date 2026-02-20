@@ -1,0 +1,19 @@
+{
+  "variant": "rsc",
+  "run": 26,
+  "networkProfile": "mobile-3g",
+  "timestamp": "2026-01-26T00:54:25.760Z",
+  "url": "http://10.0.1.2:80/rsc/products/",
+  "isRemote": true,
+  "metrics": {
+    "ttfb": 58.61900000000001,
+    "fcp": 2527.402,
+    "lcp": 4232.976,
+    "tti": 7608.045,
+    "tbt": 41.40800000000036,
+    "cls": 0,
+    "speedIndex": 3855,
+    "performanceScore": 61,
+    "seoScore": 100
+  }
+}

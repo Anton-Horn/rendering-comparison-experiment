@@ -1,0 +1,19 @@
+{
+  "variant": "isr",
+  "run": 2,
+  "networkProfile": "desktop",
+  "timestamp": "2026-01-25T22:41:24.360Z",
+  "url": "http://10.0.1.2:80/isr/products/",
+  "isRemote": true,
+  "metrics": {
+    "ttfb": 30.358,
+    "fcp": 215.065,
+    "lcp": 308.566,
+    "tti": 253.55,
+    "tbt": 0,
+    "cls": 0,
+    "speedIndex": 275,
+    "performanceScore": 100,
+    "seoScore": 100
+  }
+}

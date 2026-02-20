@@ -1,0 +1,19 @@
+{
+  "variant": "rsc",
+  "run": 11,
+  "networkProfile": "desktop",
+  "timestamp": "2026-01-25T22:51:52.437Z",
+  "url": "http://10.0.1.2:80/rsc/products/",
+  "isRemote": true,
+  "metrics": {
+    "ttfb": 66.519,
+    "fcp": 366.466,
+    "lcp": 390.873,
+    "tti": 366.466,
+    "tbt": 0,
+    "cls": 0,
+    "speedIndex": 379,
+    "performanceScore": 100,
+    "seoScore": 100
+  }
+}

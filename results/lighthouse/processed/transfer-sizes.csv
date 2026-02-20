@@ -1,0 +1,5 @@
+variant,variantLabel,htmlSize,jsTotalSize,cssTotalSize,totalSize,jsToHtmlRatio,jsFileCount,cssFileCount,contentInHtml
+rsc,RSC Hybrid,83472,396567,1559,481598,4.75,6,1,true
+ssr,Classic SSR,73993,350538,1559,426090,4.74,8,1,true
+isr,SSG/ISR,73962,350592,1559,426113,4.74,8,1,true
+csr,CSR,1718,352059,1559,355336,204.92,8,1,false

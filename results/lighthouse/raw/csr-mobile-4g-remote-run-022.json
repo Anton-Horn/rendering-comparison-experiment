@@ -1,0 +1,19 @@
+{
+  "variant": "csr",
+  "run": 22,
+  "networkProfile": "mobile-4g",
+  "timestamp": "2026-01-25T23:47:39.465Z",
+  "url": "http://10.0.1.2:80/csr/products/",
+  "isRemote": true,
+  "metrics": {
+    "ttfb": 27.081999999999997,
+    "fcp": 1228.099,
+    "lcp": 3780.875,
+    "tti": 1775.541,
+    "tbt": 7.841999999999871,
+    "cls": 0.027659574468085105,
+    "speedIndex": 3448,
+    "performanceScore": 69,
+    "seoScore": 100
+  }
+}

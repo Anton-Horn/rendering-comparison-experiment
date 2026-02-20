@@ -1,0 +1,359 @@
+{
+  "version": 4,
+  "terraform_version": "1.5.7",
+  "serial": 198,
+  "lineage": "d1b61711-6a52-f295-6aec-4c37139ded25",
+  "outputs": {
+    "measurement_server_ip": {
+      "value": "135.181.195.44",
+      "type": "string"
+    },
+    "measurement_server_ipv6": {
+      "value": "2a01:4f9:c013:d8aa::1",
+      "type": "string"
+    },
+    "measurement_server_name": {
+      "value": "experiment-server-measurement",
+      "type": "string"
+    },
+    "measurement_server_private_ip": {
+      "value": "10.0.1.3",
+      "type": "string"
+    },
+    "measurement_server_status": {
+      "value": "running",
+      "type": "string"
+    },
+    "measurement_ssh_command": {
+      "value": "ssh root@135.181.195.44",
+      "type": "string"
+    },
+    "server_name": {
+      "value": "experiment-server",
+      "type": "string"
+    },
+    "server_private_ip": {
+      "value": "10.0.1.2",
+      "type": "string"
+    },
+    "server_status": {
+      "value": "running",
+      "type": "string"
+    },
+    "ssh_command": {
+      "value": "ssh -J root@135.181.195.44 root@10.0.1.2",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "hcloud_firewall",
+      "name": "experiment",
+      "provider": "provider[\"registry.terraform.io/hetznercloud/hcloud\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "apply_to": [],
+            "id": "10441664",
+            "labels": {},
+            "name": "experiment-server-firewall",
+            "rule": [
+              {
+                "description": "",
+                "destination_ips": [],
+                "direction": "in",
+                "port": "22",
+                "protocol": "tcp",
+                "source_ips": [
+                  "10.0.1.3/32"
+                ]
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "hcloud_firewall",
+      "name": "measurement",
+      "provider": "provider[\"registry.terraform.io/hetznercloud/hcloud\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "apply_to": [
+              {
+                "label_selector": "",
+                "server": 118296054
+              }
+            ],
+            "id": "10441663",
+            "labels": {},
+            "name": "experiment-server-measurement-firewall",
+            "rule": [
+              {
+                "description": "",
+                "destination_ips": [],
+                "direction": "in",
+                "port": "22",
+                "protocol": "tcp",
+                "source_ips": [
+                  "0.0.0.0/0",
+                  "::/0"
+                ]
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "hcloud_firewall_attachment",
+      "name": "measurement",
+      "provider": "provider[\"registry.terraform.io/hetznercloud/hcloud\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "firewall_id": 10441663,
+            "id": "10441663",
+            "label_selectors": [],
+            "server_ids": [
+              118296054
+            ]
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA==",
+          "dependencies": [
+            "hcloud_firewall.measurement",
+            "hcloud_server.measurement",
+            "hcloud_ssh_key.experiment"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "hcloud_network",
+      "name": "experiment",
+      "provider": "provider[\"registry.terraform.io/hetznercloud/hcloud\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "delete_protection": false,
+            "expose_routes_to_vswitch": false,
+            "id": "11873075",
+            "ip_range": "10.0.0.0/16",
+            "labels": {},
+            "name": "experiment-server-network"
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "hcloud_network_subnet",
+      "name": "experiment",
+      "provider": "provider[\"registry.terraform.io/hetznercloud/hcloud\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway": "10.0.0.1",
+            "id": "11873075-10.0.1.0/24",
+            "ip_range": "10.0.1.0/24",
+            "network_id": 11873075,
+            "network_zone": "eu-central",
+            "type": "cloud",
+            "vswitch_id": null
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA==",
+          "dependencies": [
+            "hcloud_network.experiment"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "hcloud_server",
+      "name": "experiment",
+      "provider": "provider[\"registry.terraform.io/hetznercloud/hcloud\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "allow_deprecated_images": false,
+            "backup_window": "",
+            "backups": false,
+            "datacenter": "nbg1-dc3",
+            "delete_protection": false,
+            "firewall_ids": [],
+            "id": "118298918",
+            "ignore_remote_firewall_ids": false,
+            "image": "ubuntu-24.04",
+            "ipv4_address": "",
+            "ipv6_address": "",
+            "ipv6_network": "\u003cnil\u003e",
+            "iso": null,
+            "keep_disk": false,
+            "labels": {
+              "project": "rendering-experiment",
+              "type": "experiment-server"
+            },
+            "location": "nbg1",
+            "name": "experiment-server",
+            "network": [
+              {
+                "alias_ips": [],
+                "ip": "10.0.1.2",
+                "mac_address": "86:00:00:80:21:f4",
+                "network_id": 11873075
+              }
+            ],
+            "placement_group_id": 0,
+            "primary_disk_size": 80,
+            "public_net": [
+              {
+                "ipv4": 0,
+                "ipv4_enabled": false,
+                "ipv6": 0,
+                "ipv6_enabled": false
+              }
+            ],
+            "rebuild_protection": false,
+            "rescue": null,
+            "server_type": "ccx13",
+            "shutdown_before_deletion": false,
+            "ssh_keys": [
+              "106131808"
+            ],
+            "status": "running",
+            "timeouts": null,
+            "user_data": "ULlMm57H/dVymHKCVN96jEm6T6s="
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo1NDAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "hcloud_network.experiment",
+            "hcloud_network_subnet.experiment",
+            "hcloud_ssh_key.experiment"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "hcloud_server",
+      "name": "measurement",
+      "provider": "provider[\"registry.terraform.io/hetznercloud/hcloud\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "allow_deprecated_images": false,
+            "backup_window": "",
+            "backups": false,
+            "datacenter": "hel1-dc2",
+            "delete_protection": false,
+            "firewall_ids": [
+              10441663
+            ],
+            "id": "118296054",
+            "ignore_remote_firewall_ids": false,
+            "image": "ubuntu-24.04",
+            "ipv4_address": "135.181.195.44",
+            "ipv6_address": "2a01:4f9:c013:d8aa::1",
+            "ipv6_network": "2a01:4f9:c013:d8aa::/64",
+            "iso": null,
+            "keep_disk": false,
+            "labels": {
+              "project": "rendering-experiment",
+              "type": "measurement-server"
+            },
+            "location": "hel1",
+            "name": "experiment-server-measurement",
+            "network": [],
+            "placement_group_id": 0,
+            "primary_disk_size": 80,
+            "public_net": [],
+            "rebuild_protection": false,
+            "rescue": null,
+            "server_type": "ccx13",
+            "shutdown_before_deletion": false,
+            "ssh_keys": [
+              "106131808"
+            ],
+            "status": "running",
+            "timeouts": null,
+            "user_data": "5pdiRQzJrdHHtmAsdQeIjgZF78s="
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo1NDAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "hcloud_ssh_key.experiment"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "hcloud_server_network",
+      "name": "measurement",
+      "provider": "provider[\"registry.terraform.io/hetznercloud/hcloud\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "alias_ips": [],
+            "id": "118296054-11873075",
+            "ip": "10.0.1.3",
+            "mac_address": "86:00:00:80:25:84",
+            "network_id": 11873075,
+            "server_id": 118296054,
+            "subnet_id": null
+          },
+          "sensitive_attributes": [],
+          "dependencies": [
+            "hcloud_network.experiment",
+            "hcloud_network_subnet.experiment",
+            "hcloud_server.measurement",
+            "hcloud_ssh_key.experiment"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "hcloud_ssh_key",
+      "name": "experiment",
+      "provider": "provider[\"registry.terraform.io/hetznercloud/hcloud\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "fingerprint": "91:3d:59:b2:61:2e:66:18:09:6f:ad:46:49:2b:a0:e7",
+            "id": "106131808",
+            "labels": {},
+            "name": "experiment-ssh-key",
+            "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPiLd4QI8TusJ29y9aTH+33A2OJkEqVfUkCXkW98zJ+5 anton@localhost\n"
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}

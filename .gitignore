@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.next/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+*.synctex*
+.idea/
+.vscode/

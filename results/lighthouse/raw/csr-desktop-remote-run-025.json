@@ -1,0 +1,19 @@
+{
+  "variant": "csr",
+  "run": 25,
+  "networkProfile": "desktop",
+  "timestamp": "2026-01-25T23:06:41.421Z",
+  "url": "http://10.0.1.2:80/csr/products/",
+  "isRemote": true,
+  "metrics": {
+    "ttfb": 27.203,
+    "fcp": 169.161,
+    "lcp": 453.719,
+    "tti": 214.959,
+    "tbt": 0,
+    "cls": 0.027659574468085105,
+    "speedIndex": 411,
+    "performanceScore": 100,
+    "seoScore": 100
+  }
+}

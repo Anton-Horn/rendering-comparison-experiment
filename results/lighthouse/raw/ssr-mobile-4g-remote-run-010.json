@@ -1,0 +1,19 @@
+{
+  "variant": "ssr",
+  "run": 10,
+  "networkProfile": "mobile-4g",
+  "timestamp": "2026-01-25T23:30:21.511Z",
+  "url": "http://10.0.1.2:80/ssr/products/",
+  "isRemote": true,
+  "metrics": {
+    "ttfb": 41.607,
+    "fcp": 1300.994,
+    "lcp": 2144.908,
+    "tti": 3291.204,
+    "tbt": 10.123999999999796,
+    "cls": 0,
+    "speedIndex": 1883,
+    "performanceScore": 83,
+    "seoScore": 100
+  }
+}

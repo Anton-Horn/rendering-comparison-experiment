@@ -1,0 +1,42 @@
+{
+  "name": "experiment-monorepo",
+  "devDependencies": {
+    "@next/bundle-analyzer": "^16.1.3",
+    "@sgratzl/chartjs-chart-boxplot": "4.3.0",
+    "@types/node": "^20.11.30",
+    "chart.js": "^4.4.2",
+    "chrome-launcher": "^1.1.0",
+    "csv-writer": "^1.6.0",
+    "frontend-csr": "./apps/frontend-csr",
+    "frontend-isr": "workspace:*",
+    "frontend-ssr": "./apps/frontend-ssr",
+    "lighthouse": "11.4.0",
+    "puppeteer": "^24.35.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "private": true,
+  "scripts": {
+    "dev": "bun run --filter './apps/*' dev",
+    "build": "bun run --filter './apps/*' build",
+    "build:analyze": "ANALYZE=true bun run build",
+    "start": "bun run --filter './apps/*' start",
+    "typecheck": "bun run --filter './apps/*' typecheck && bunx tsc -p scripts/tsconfig.json",
+    "deploy": "bun scripts/deploy/deploy.ts",
+    "transfer-sizes": "bun scripts/pipeline/lighthouse/measure-transfer-sizes.ts",
+    "pipeline:local": "bun scripts/pipeline/lighthouse/measure-all.ts && bun scripts/pipeline/lighthouse/measure-transfer-sizes.ts && cd scripts/pipeline/analysis && python main.py",
+    "pipeline:remote": "bun scripts/deploy/measure-remote.ts && cd scripts/pipeline/analysis && python main.py",
+    "fetch-results": "bun scripts/deploy/measure-remote.ts --fetch-only",
+    "pipeline:isr-states": "bun scripts/pipeline/lighthouse/measure-isr-states.ts",
+    "pipeline:isr-states:remote": "bun scripts/deploy/measure-isr-states-remote.ts",
+    "analyze": "cd scripts/pipeline/analysis && source .venv/bin/activate && python main.py",
+    "clean": "rm -rf results/*"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "dependencies": {
+    "@types/ssh2": "^1.15.5",
+    "node-ssh": "^13.2.1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variant": "isr",
+  "run": 7,
+  "networkProfile": "mobile-3g",
+  "timestamp": "2026-01-26T00:18:29.144Z",
+  "url": "http://10.0.1.2:80/isr/products/",
+  "isRemote": true,
+  "metrics": {
+    "ttfb": 28.439,
+    "fcp": 2438.002,
+    "lcp": 4486.443,
+    "tti": 6802.385,
+    "tbt": 6.780999999999949,
+    "cls": 0,
+    "speedIndex": 3750,
+    "performanceScore": 61,
+    "seoScore": 100
+  }
+}

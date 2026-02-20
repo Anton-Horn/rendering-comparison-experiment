@@ -1,0 +1,206 @@
+[
+  {
+    "variant": "rsc",
+    "timestamp": "2026-01-26T14:53:19.478Z",
+    "url": "http://localhost:80/rsc/products/",
+    "htmlSize": 83472,
+    "jsFiles": [
+      {
+        "url": "/rsc/_next/static/chunks/fd9d1056-b6e16a5f15b47ad4.js",
+        "size": 172831
+      },
+      {
+        "url": "/rsc/_next/static/chunks/23-b1e0d1808e0dc041.js",
+        "size": 123491
+      },
+      {
+        "url": "/rsc/_next/static/chunks/main-app-6de3c3100b91a0a9.js",
+        "size": 462
+      },
+      {
+        "url": "/rsc/_next/static/chunks/app/products/page-a3076c26d0c8f148.js",
+        "size": 4842
+      },
+      {
+        "url": "/rsc/_next/static/chunks/polyfills-78c92fac7aa8fdd8.js",
+        "size": 91381
+      },
+      {
+        "url": "/rsc/_next/static/chunks/webpack-51b3216d4291e95c.js",
+        "size": 3560
+      }
+    ],
+    "cssFiles": [
+      {
+        "url": "/rsc/_next/static/css/dba76fe76b75c025.css",
+        "size": 1559
+      }
+    ],
+    "jsTotalSize": 396567,
+    "cssTotalSize": 1559,
+    "totalSize": 481598,
+    "jsToHtmlRatio": 4.750898504887867,
+    "jsFileCount": 6,
+    "cssFileCount": 1,
+    "contentInHtml": true
+  },
+  {
+    "variant": "ssr",
+    "timestamp": "2026-01-26T14:53:19.553Z",
+    "url": "http://localhost:80/ssr/products/",
+    "htmlSize": 73993,
+    "jsFiles": [
+      {
+        "url": "/ssr/_next/static/chunks/polyfills-78c92fac7aa8fdd8.js",
+        "size": 91381
+      },
+      {
+        "url": "/ssr/_next/static/chunks/webpack-7ab8c9f3912f3805.js",
+        "size": 1434
+      },
+      {
+        "url": "/ssr/_next/static/chunks/framework-2c16ac744b6cdea6.js",
+        "size": 140981
+      },
+      {
+        "url": "/ssr/_next/static/chunks/main-1a5139d14bf69162.js",
+        "size": 109943
+      },
+      {
+        "url": "/ssr/_next/static/chunks/pages/_app-c8b917197c82f34a.js",
+        "size": 1339
+      },
+      {
+        "url": "/ssr/_next/static/chunks/pages/products-1a8402ba503ec3b5.js",
+        "size": 4858
+      },
+      {
+        "url": "/ssr/_next/static/0-szupXOKPBe9_LVRtEiQ/_buildManifest.js",
+        "size": 525
+      },
+      {
+        "url": "/ssr/_next/static/0-szupXOKPBe9_LVRtEiQ/_ssgManifest.js",
+        "size": 77
+      }
+    ],
+    "cssFiles": [
+      {
+        "url": "/ssr/_next/static/css/dba76fe76b75c025.css",
+        "size": 1559
+      }
+    ],
+    "jsTotalSize": 350538,
+    "cssTotalSize": 1559,
+    "totalSize": 426090,
+    "jsToHtmlRatio": 4.737448136985931,
+    "jsFileCount": 8,
+    "cssFileCount": 1,
+    "contentInHtml": true
+  },
+  {
+    "variant": "isr",
+    "timestamp": "2026-01-26T14:53:19.595Z",
+    "url": "http://localhost:80/isr/products/",
+    "htmlSize": 73962,
+    "jsFiles": [
+      {
+        "url": "/isr/_next/static/chunks/polyfills-78c92fac7aa8fdd8.js",
+        "size": 91381
+      },
+      {
+        "url": "/isr/_next/static/chunks/webpack-0a29f424e714c7b6.js",
+        "size": 1434
+      },
+      {
+        "url": "/isr/_next/static/chunks/framework-2c16ac744b6cdea6.js",
+        "size": 140981
+      },
+      {
+        "url": "/isr/_next/static/chunks/main-f70362eb1cc4f13c.js",
+        "size": 109943
+      },
+      {
+        "url": "/isr/_next/static/chunks/pages/_app-138c713fb76459e7.js",
+        "size": 1339
+      },
+      {
+        "url": "/isr/_next/static/chunks/pages/products-fc15bc8673b5e93d.js",
+        "size": 4858
+      },
+      {
+        "url": "/isr/_next/static/ihvvZbjn6LVkKhXyUPp26/_buildManifest.js",
+        "size": 525
+      },
+      {
+        "url": "/isr/_next/static/ihvvZbjn6LVkKhXyUPp26/_ssgManifest.js",
+        "size": 131
+      }
+    ],
+    "cssFiles": [
+      {
+        "url": "/isr/_next/static/css/dba76fe76b75c025.css",
+        "size": 1559
+      }
+    ],
+    "jsTotalSize": 350592,
+    "cssTotalSize": 1559,
+    "totalSize": 426113,
+    "jsToHtmlRatio": 4.740163867932181,
+    "jsFileCount": 8,
+    "cssFileCount": 1,
+    "contentInHtml": true
+  },
+  {
+    "variant": "csr",
+    "timestamp": "2026-01-26T14:53:19.619Z",
+    "url": "http://localhost:80/csr/products/",
+    "htmlSize": 1718,
+    "jsFiles": [
+      {
+        "url": "/csr/_next/static/chunks/polyfills-78c92fac7aa8fdd8.js",
+        "size": 91381
+      },
+      {
+        "url": "/csr/_next/static/chunks/webpack-93f52b1c33b54e7e.js",
+        "size": 1434
+      },
+      {
+        "url": "/csr/_next/static/chunks/framework-2c16ac744b6cdea6.js",
+        "size": 140981
+      },
+      {
+        "url": "/csr/_next/static/chunks/main-b55cea726b1225de.js",
+        "size": 109943
+      },
+      {
+        "url": "/csr/_next/static/chunks/pages/_app-9d05ec0be9191f3b.js",
+        "size": 1339
+      },
+      {
+        "url": "/csr/_next/static/chunks/pages/products-9da53e4abcdc567a.js",
+        "size": 6379
+      },
+      {
+        "url": "/csr/_next/static/2mSHOiB21CbE39aAakK7P/_buildManifest.js",
+        "size": 525
+      },
+      {
+        "url": "/csr/_next/static/2mSHOiB21CbE39aAakK7P/_ssgManifest.js",
+        "size": 77
+      }
+    ],
+    "cssFiles": [
+      {
+        "url": "/csr/_next/static/css/dba76fe76b75c025.css",
+        "size": 1559
+      }
+    ],
+    "jsTotalSize": 352059,
+    "cssTotalSize": 1559,
+    "totalSize": 355336,
+    "jsToHtmlRatio": 204.92374854481955,
+    "jsFileCount": 8,
+    "cssFileCount": 1,
+    "contentInHtml": false
+  }
+]

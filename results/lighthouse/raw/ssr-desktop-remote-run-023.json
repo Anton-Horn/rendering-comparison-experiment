@@ -1,0 +1,19 @@
+{
+  "variant": "ssr",
+  "run": 23,
+  "networkProfile": "desktop",
+  "timestamp": "2026-01-25T23:04:29.671Z",
+  "url": "http://10.0.1.2:80/ssr/products/",
+  "isRemote": true,
+  "metrics": {
+    "ttfb": 41.345,
+    "fcp": 200.189,
+    "lcp": 321.811,
+    "tti": 261.684,
+    "tbt": 0,
+    "cls": 0,
+    "speedIndex": 283,
+    "performanceScore": 100,
+    "seoScore": 100
+  }
+}

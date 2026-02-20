@@ -1,0 +1,161 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ../apps/api
+      dockerfile: Dockerfile
+    container_name: experiment-api
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - experiment-network
+
+  frontend-rsc:
+    build:
+      context: ../apps/frontend-rsc
+      dockerfile: Dockerfile
+      args:
+        - API_URL=http://api:3001
+    container_name: experiment-frontend-rsc
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - NODE_ENV=production
+      - API_URL=http://api:3001
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/rsc"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - experiment-network
+
+  frontend-ssr:
+    build:
+      context: ../apps/frontend-ssr
+      dockerfile: Dockerfile
+      args:
+        - API_URL=http://api:3001
+    container_name: experiment-frontend-ssr
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - HOSTNAME=0.0.0.0
+      - NODE_ENV=production
+      - API_URL=http://api:3001
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/ssr"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - experiment-network
+
+  frontend-isr:
+    build:
+      context: ..
+      dockerfile: apps/frontend-isr/Dockerfile
+      args:
+        - API_URL=http://localhost:3001
+    container_name: experiment-frontend-isr
+    restart: unless-stopped
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - HOSTNAME=0.0.0.0
+      - NODE_ENV=production
+      - API_URL=http://api:3001
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/isr"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - experiment-network
+
+  frontend-csr:
+    build:
+      context: ../apps/frontend-csr
+      dockerfile: Dockerfile
+      args:
+        - API_URL=http://api:3001
+    container_name: experiment-frontend-csr
+    restart: unless-stopped
+    ports:
+      - "3004:3004"
+    environment:
+      - PORT=3004
+      - HOSTNAME=0.0.0.0
+      - NODE_ENV=production
+      - API_URL=http://api:3001
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3004/csr"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - experiment-network
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: experiment-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      api:
+        condition: service_healthy
+      frontend-rsc:
+        condition: service_healthy
+      frontend-ssr:
+        condition: service_healthy
+      frontend-isr:
+        condition: service_healthy
+      frontend-csr:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/nginx-health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    networks:
+      - experiment-network
+
+networks:
+  experiment-network:
+    driver: bridge

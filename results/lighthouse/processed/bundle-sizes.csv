@@ -1,0 +1,5 @@
+variant,variantLabel,clientKB,serverKB,totalKB,clientPercent,serverPercent,vsSSR,prerenderedHtmlKB,clientGzipKB,serverGzipKB
+rsc,RSC Hybrid,1007.76,621.23,1628.99,61.9,38.1,+92.9%,0.0,164.57,63.75
+ssr,Classic SSR,482.23,362.42,844.65,57.1,42.9,baseline,0.0,80.61,46.46
+isr,SSG/ISR,482.2,362.42,844.63,57.1,42.9,-0.0%,78.74,80.6,46.53
+csr,CSR,517.09,378.52,895.62,57.7,42.3,+6.0%,6.78,84.49,47.09
